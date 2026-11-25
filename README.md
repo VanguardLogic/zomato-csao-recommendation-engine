@@ -96,8 +96,15 @@ For judges and reviewers looking to validate our results, please check these spe
 Follow these steps to generate data, train the model, and launch the live API interface on your local machine.
 
 ### Prerequisites
-Make sure you have Python 3.9+ installed. Install the dependencies:
+Make sure you have Python 3.9+ installed. Clone and install dependencies:
 ```bash
+git clone https://github.com/VanguardLogic/zomato-csao-recommendation-engine.git
+cd zomato-csao-recommendation-engine
+python -m venv .venv
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux: source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
 
