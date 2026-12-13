@@ -1,130 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Cart Recommendations</title>
+    <title>Zomato CSAO — Cart Add-on Recommendations</title>
     <link rel="icon" type="image/svg+xml" href="/static/food-store-svgrepo-com.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-page: #f6f7f8;
+            --bg-card: #ffffff;
+            --bg-raised: #f1f3f5;
+            --hairline: rgba(17, 24, 39, 0.08);
+            --accent: #d92638;
+            --accent-hover: #be1e2e;
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: #333;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
             margin: 0;
             padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
         .header {
-            background-color: #fff;
-            color: #e23744;
-            width: 100%;
-            padding: 20px 0;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--hairline);
+            padding: 16px 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
         }
 
         .header img {
-            height: 40px;
-            width: auto;
+            height: 28px;
+            width: 28px;
         }
 
         h1 {
             margin: 0;
-            font-size: 24px;
-            padding: 0 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
         }
 
         .container {
-            max-width: 800px;
-            width: 90%;
-            margin: 30px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            box-sizing: border-box;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 15px;
-                margin: 15px auto;
-            }
-
-            h1 {
-                font-size: 20px;
-            }
+            max-width: 760px;
+            width: calc(100% - 32px);
+            margin: 32px auto;
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--hairline);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         label {
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 500;
             display: block;
-            margin-bottom: 8px;
-            color: #555;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
         }
 
-        input[type="text"],
-        select {
+        input[type="text"] {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
+            padding: 10px 12px;
+            border: 1px solid var(--hairline);
             border-radius: 8px;
-            font-size: 16px;
-            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 15px;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 140ms var(--ease);
         }
 
-        .flex-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .flex-col {
-            flex: 1;
-            min-width: 200px;
+        input[type="text"]:focus {
+            border-color: var(--accent);
         }
 
         .helper-text {
-            font-size: 13px;
-            color: #777;
-            margin-top: 5px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
         }
 
         .examples {
-            margin-top: 8px;
+            margin-top: 12px;
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
 
         .example-chip {
-            background: #f1f3f5;
-            border: 1px solid #dee2e6;
+            background: var(--bg-raised);
+            border: 1px solid var(--hairline);
+            color: var(--text-secondary);
             padding: 6px 12px;
-            border-radius: 16px;
+            border-radius: 8px;
             font-size: 13px;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
+            transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
         }
 
         .example-chip:hover {
-            background: #e23744;
-            color: white;
-            border-color: #e23744;
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
         }
 
         .button-group {
@@ -135,166 +137,181 @@
         }
 
         button {
-            background-color: #e23744;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 16px;
-            font-weight: bold;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: 1px solid transparent;
+            height: 40px;
+            padding: 0 18px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
             border-radius: 8px;
             cursor: pointer;
-            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 140ms var(--ease);
             flex: 2;
-            min-width: 150px;
+            min-width: 160px;
         }
 
         button:hover {
-            background-color: #cb202d;
+            background-color: var(--accent-hover);
         }
 
         button.secondary {
-            background-color: #f8f9fa;
-            color: #333;
-            border: 1px solid #ccc;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--hairline);
             flex: 1;
             min-width: 100px;
         }
 
         button.secondary:hover {
-            background-color: #e9ecef;
+            background-color: var(--bg-raised);
         }
 
-        /* Spinner CSS */
         .loading-container {
             display: none;
             text-align: center;
-            margin-top: 25px;
+            margin-top: 24px;
         }
 
         .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #e23744;
+            width: 28px;
+            height: 28px;
+            border: 3px solid var(--bg-raised);
+            border-top-color: var(--accent);
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 10px;
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 8px;
         }
 
         @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
         .loading-text {
-            font-weight: bold;
-            color: #e23744;
-            font-size: 14px;
+            font-size: 13px;
+            color: var(--text-secondary);
         }
 
         .results {
-            margin-top: 30px;
+            margin-top: 24px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 0 12px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .latency-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
         }
 
         .result-card {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px;
-            border: 1px solid #eee;
+            padding: 12px 14px;
+            border: 1px solid var(--hairline);
             border-radius: 8px;
-            margin-bottom: 10px;
-            background-color: #fafafa;
-            transition: transform 0.2s;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .result-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 8px;
+            background-color: var(--bg-page);
+            gap: 12px;
         }
 
         .item-name {
-            font-weight: bold;
-            font-size: 18px;
+            font-weight: 500;
+            font-size: 15px;
         }
 
         .item-score {
-            background-color: #e23744;
-            color: white;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        .context-info {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f0f8ff;
-            border-radius: 8px;
-            font-size: 14px;
-            color: #444;
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            background-color: rgba(217, 38, 56, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            flex-shrink: 0;
         }
 
         .error-banner {
             display: none;
-            background-color: #ffeaea;
-            color: #d32f2f;
-            border: 1px solid #ffcdd2;
-            padding: 12px 15px;
+            background-color: rgba(220, 38, 38, 0.08);
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            padding: 10px 14px;
             border-radius: 8px;
-            margin-top: 20px;
-            font-weight: bold;
-            font-size: 14px;
+            margin-top: 16px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px;
+                margin: 16px auto;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
         }
     </style>
 </head>
-
 <body>
-    <div class="header">
-        <img src="/static/food-store-svgrepo-com.svg" alt="App Logo">
-        <h1>Cart Recommendations</h1>
-    </div>
+    <header class="header">
+        <img src="/static/food-store-svgrepo-com.svg" alt="Zomato CSAO">
+        <h1>Cart Add-on Recommendations</h1>
+    </header>
 
-    <div class="container">
+    <main class="container">
         <div class="input-group">
-            <label for="cartInput">Current Cart Items (comma separated)</label>
-            <input type="text" id="cartInput" placeholder="e.g. Butter Chicken, Garlic Naan"
-                value="Butter Chicken, Garlic Naan">
-            <div class="helper-text">Add multiple items separated by commas to simulate a user's cart.</div>
+            <label for="cartInput">Current cart items (comma separated)</label>
+            <input type="text" id="cartInput" placeholder="Butter Chicken, Garlic Naan" value="Butter Chicken, Garlic Naan">
+            <div class="helper-text">Enter one or more menu items to rank contextual add-on recommendations.</div>
 
             <div class="examples">
-                <div class="example-chip" onclick="setCart('Margherita Pizza, Garlic Bread')">🍕 Pizza Combo</div>
-                <div class="example-chip" onclick="setCart('Paneer Butter Masala, Roti')">🍛 North Indian</div>
-                <div class="example-chip" onclick="setCart('Hakka Noodles, Chilli Chicken')">🥡 Chinese</div>
-                <div class="example-chip" onclick="setCart('Masala Dosa, Filter Coffee')">🥞 South Indian</div>
+                <button type="button" class="example-chip" onclick="setCart('Margherita Pizza, Garlic Bread')">Pizza combo</button>
+                <button type="button" class="example-chip" onclick="setCart('Paneer Butter Masala, Roti')">North Indian</button>
+                <button type="button" class="example-chip" onclick="setCart('Hakka Noodles, Chilli Chicken')">Indo-Chinese</button>
+                <button type="button" class="example-chip" onclick="setCart('Masala Dosa, Filter Coffee')">South Indian</button>
             </div>
         </div>
 
-
-
         <div class="button-group">
-            <button onclick="getRecommendations()">Get Recommendations ✨</button>
-            <button class="secondary" onclick="clearAll()">Clear</button>
+            <button type="button" onclick="getRecommendations()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <span>Get recommendations</span>
+            </button>
+            <button type="button" class="secondary" onclick="clearAll()">Clear</button>
         </div>
 
         <div class="loading-container" id="loading">
             <div class="spinner"></div>
-            <div class="loading-text">Generating smart recommendations via Two-Stage ML... ⏳</div>
+            <div class="loading-text">Ranking candidates...</div>
         </div>
 
         <div class="error-banner" id="errorBanner"></div>
-
         <div class="results" id="results"></div>
-    </div>
+    </main>
 
     <script>
         function setCart(items) {
@@ -312,10 +329,9 @@
             const items = cartText.split(',').map(item => item.trim()).filter(item => item.length > 0);
 
             if (items.length === 0) {
-                showError("Please enter at least one item.");
+                showError('Enter at least one cart item.');
                 return;
             }
-
 
             document.getElementById('loading').style.display = 'block';
             document.getElementById('results').innerHTML = '';
@@ -326,9 +342,7 @@
                 const response = await fetch('/api/recommend', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        cart_items: items
-                    })
+                    body: JSON.stringify({ cart_items: items })
                 });
 
                 const data = await response.json();
@@ -337,10 +351,10 @@
                 if (data.status === 'success') {
                     renderResults(data, latency);
                 } else {
-                    showError("Error: " + data.message);
+                    showError('Error: ' + data.message);
                 }
             } catch (err) {
-                showError("Failed to reach the API. Is the server running?");
+                showError('Unable to reach the FastAPI server.');
                 console.error(err);
             } finally {
                 document.getElementById('loading').style.display = 'none';
@@ -355,8 +369,7 @@
 
         function renderResults(data, latency) {
             const resultsDiv = document.getElementById('results');
-
-            let html = `<h3>Top Recommendations (Latency: ${latency}ms)</h3>`;
+            let html = `<div class="results-header"><span>Top recommendations</span><span class="latency-meta">${latency} ms</span></div>`;
 
             if (data.recommendations && data.recommendations.length > 0) {
                 data.recommendations.forEach(rec => {
@@ -364,18 +377,16 @@
                     html += `
                         <div class="result-card">
                             <span class="item-name">${rec.item}</span>
-                            <span class="item-score">${score}% Match</span>
+                            <span class="item-score">${score}% match</span>
                         </div>
                     `;
                 });
             } else {
-                html += `<p style="padding: 15px; text-align: center; color: #666; font-style: italic;">No specific recommendations found for this combination. Try mixing it up!</p>`;
+                html += `<p style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 13px;">No recommendations matched this cart combination.</p>`;
             }
-
 
             resultsDiv.innerHTML = html;
         }
     </script>
 </body>
-
 </html>
